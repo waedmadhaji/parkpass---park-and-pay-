@@ -23,7 +23,7 @@ ADMIN_PASSWORD=geheim123 npm start
 
 Ohne `ADMIN_PASSWORD` erzeugt die App beim Start ein zufälliges Passwort und gibt es in der Konsole aus.
 Windows (PowerShell): `$env:ADMIN_PASSWORD="geheim123"; npm start`
-Windows (cmd): `set ADMIN_PASSWORD=geheim123 && npm start`
+Windows (cmd): `set ADMIN_PASSWORD=geheim123&& npm start` (kein Leerzeichen vor &&)
 Am einfachsten auf jedem System: einfach `npm start` – das Passwort steht dann in der Konsole.
 
 Die App läuft dann auf http://localhost:3000.
