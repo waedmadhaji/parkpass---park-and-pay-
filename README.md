@@ -56,6 +56,12 @@ Wichtig bei cmd: kein Leerzeichen vor `&&`, sonst gehört das Leerzeichen zum Pa
 
 Die App läuft dann auf http://localhost:3000.
 
+### Hinweis zu Windows cmd (Leerzeichen im Passwort)
+
+In der Eingabeaufforderung (cmd) wird bei `set ADMIN_PASSWORD=geheim123 && npm start` das Leerzeichen vor `&&` Teil des Passworts. Der Login mit `geheim123` schlägt dann fehl, weil das Passwort `geheim123 ` (mit Leerzeichen am Ende) lautet. Der Server entfernt Leerzeichen am Anfang und Ende von `ADMIN_USER` und `ADMIN_PASSWORD` deshalb automatisch. Wer eine ältere Version nutzt, schreibt `set ADMIN_PASSWORD=geheim123&& npm start` ohne Leerzeichen oder startet einfach mit `npm start`.
+
+Anmeldung im Betreiberbereich: Benutzer `admin` (kleingeschrieben), Passwort wie beim Start gesetzt oder in der Konsole ausgegeben.
+
 ## Ausprobieren
 
 1. http://localhost:3000/admin öffnen, anmelden (Benutzer `admin`, Passwort wie oben).
