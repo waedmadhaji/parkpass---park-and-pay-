@@ -16,15 +16,43 @@ Der QR-Code ist **einmal verwendbar** und läuft ab, siehe [docs/DOKUMENTATION.m
 
 Voraussetzung: Node.js **22.13 oder neuer** (`node -v`).
 
+### 1. Abhängigkeiten installieren
+
 ```bash
 npm install
+```
+
+### 2. App starten
+
+Am einfachsten auf jedem System (Mac, Linux, Windows):
+
+```bash
+npm start
+```
+
+Ohne gesetztes `ADMIN_PASSWORD` erzeugt die App beim Start ein zufälliges Passwort und gibt es in der Konsole aus.
+
+Mit eigenem Passwort:
+
+**Mac / Linux**
+
+```bash
 ADMIN_PASSWORD=geheim123 npm start
 ```
 
-Ohne `ADMIN_PASSWORD` erzeugt die App beim Start ein zufälliges Passwort und gibt es in der Konsole aus.
-Windows (PowerShell): `$env:ADMIN_PASSWORD="geheim123"; npm start`
-Windows (cmd): `set ADMIN_PASSWORD=geheim123&& npm start` (kein Leerzeichen vor &&)
-Am einfachsten auf jedem System: einfach `npm start` – das Passwort steht dann in der Konsole.
+**Windows PowerShell**
+
+```powershell
+$env:ADMIN_PASSWORD="geheim123"; npm start
+```
+
+**Windows Eingabeaufforderung (cmd)**
+
+```bat
+set ADMIN_PASSWORD=geheim123&& npm start
+```
+
+Wichtig bei cmd: kein Leerzeichen vor `&&`, sonst gehört das Leerzeichen zum Passwort.
 
 Die App läuft dann auf http://localhost:3000.
 
@@ -37,9 +65,19 @@ Die App läuft dann auf http://localhost:3000.
 5. **Kennzeichen prüfen**: `BAB1234` eingeben → „Freigeschaltet".
 6. Den Link erneut öffnen → „bereits verwendet". Der Code funktioniert kein zweites Mal.
 
-**Mit dem Handy scannen:** Handy und Rechner im selben WLAN, dann mit der Adresse des Rechners starten:
-`BASE_URL=http://192.168.0.23:3000 ADMIN_PASSWORD=geheim123 npm start`
-(IP-Adresse des eigenen Rechners einsetzen).
+**Mit dem Handy scannen:** Handy und Rechner im selben WLAN, dann mit der Adresse des Rechners starten (IP-Adresse des eigenen Rechners einsetzen):
+
+Mac / Linux:
+
+```bash
+BASE_URL=http://192.168.0.23:3000 ADMIN_PASSWORD=geheim123 npm start
+```
+
+Windows (cmd):
+
+```bat
+set BASE_URL=http://192.168.0.23:3000&& set ADMIN_PASSWORD=geheim123&& npm start
+```
 
 ## Tests
 
